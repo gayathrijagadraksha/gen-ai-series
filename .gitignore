@@ -16,3 +16,9 @@ chroma/
 .vscode/
 
 *.png
+chat.md
+Data/
+
+vector_db/
+chroma_db/
+chroma/
