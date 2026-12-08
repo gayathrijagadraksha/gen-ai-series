@@ -1,0 +1,17 @@
+langchain
+dotenv
+streamlit
+langchain-cohere
+langchain-groq
+streamlit
+pydentic
+langchain-community
+google-search-results
+pypdf
+langchain-text-splitters
+langchain_huggingface
+huggingface_hub
+langchain-chroma
+ipython
+fastapi[standard]
+langserve
