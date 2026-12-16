@@ -22,3 +22,13 @@ Data/
 vector_db/
 chroma_db/
 chroma/
+
+# Vector Databases
+vectordb_3/
+vectordb_4/
+test.py
+test.ipynb
+Tasks.db
+Rag_Chatbot/test.ipynb
+Rag_Chatbot/vectordb/
+**/vectordb/
