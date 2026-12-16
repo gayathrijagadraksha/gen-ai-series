@@ -38,20 +38,19 @@ def process_document(path):
 
     loader = PyPDFDirectoryLoader(path)
     docs = loader.load()
-    print("1 PDF Loading")
-    print("2 PDF Loaded", len(docs))
+    
 
 
     ##splitting into chunks
 
     splitter = RecursiveCharacterTextSplitter(chunk_size = 1000, chunk_overlap = 200)
     chunks = splitter.split_documents(docs)
-    print("3 Chunking")
+    
 
     ##vector embedding
 
     embedding = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
-    print("4 Embedding Model")
+    
 
     ##storing into vector_db:
 
@@ -59,7 +58,7 @@ def process_document(path):
         documents= chunks,
         embedding= embedding
     )
-    print("5 Vector Store")
+   
 
     ##chat model
 
@@ -84,7 +83,7 @@ def process_document(path):
             context += doc.page_content +"\n"
 
         return context
-    print("6 Agent Creation")
+   
 
     ## agent creation:
 
@@ -97,7 +96,7 @@ def process_document(path):
         checkpointer= memory
     )
     
-    print("7 Completed")
+    
 
 
 #Upload Ui:

@@ -15,3 +15,4 @@ langchain-chroma
 ipython
 fastapi[standard]
 langserve
+pdfplumber

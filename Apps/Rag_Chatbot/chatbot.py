@@ -20,9 +20,6 @@ system_prompt =  PromptTemplate.from_template("""Read the context carefully and 
 
 """)
 
-
-print(type(system_prompt))
-
 ##Document load
 
 loader = PyPDFLoader("./data/TTD.pdf")
@@ -31,7 +28,10 @@ docs = loader.load()
 
 splitter = RecursiveCharacterTextSplitter(chunk_size = 1000, chunk_overlap = 200)
 split_data = splitter.split_documents(docs)
+# print(len(split_data))
 
+# for chunk in split_data:
+#     print(chunk.page_content)
 
 ##Vector Embedding
 
@@ -42,10 +42,10 @@ embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-
 vector_store = Chroma.from_documents(
     documents=split_data,
     embedding= embeddings,
-    persist_directory= "vectordb/chroma_db"
+    persist_directory= "vectordb"
 )
 
-##similarity search
+# ##similarity search
 
 
 def Rag_chatbot(query : str) -> dict:

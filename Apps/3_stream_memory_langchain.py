@@ -11,6 +11,9 @@ llm = ChatGroq(model = "Qwen/Qwen3.8-27B", temperature = 0.8, streaming= True)
 search = GoogleSerperAPIWrapper()
 tools=[search.run]
 
+st.title("This is chat_bot with memory")
+st.subheader("Ask me")
+
 if "memory" not in st.session_state:
     st.session_state.memory= MemorySaver()
 
@@ -30,8 +33,7 @@ agent = create_agent(
 
 print(st.session_state.memory)
 
-st.title("This is chat_bot with memory")
-st.subheader("Ask me")
+
 
 query = st.chat_input("Ask me anything")
 
